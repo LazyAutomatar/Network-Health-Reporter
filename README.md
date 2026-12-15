@@ -1,3 +1,5 @@
+<img src="assets/logo.png" alt="Network Health Reporter" width="80">
+
 # Network Health Reporter
 
 Assess Cisco campus infrastructure from saved CLI captures or read-only SSH sessions. Audit operational health, verify configuration findings against raw command evidence, trace multi-hop topologies, and export presentation-grade handovers for site engineering teams.
