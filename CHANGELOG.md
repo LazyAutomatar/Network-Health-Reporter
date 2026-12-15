@@ -7,6 +7,60 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.4.12] - 2026-11-24
+
+### Fixed
+
+- **Full Screen Architecture (Visio Creator parity)**: Completely redesigned full screen presentation to match Visio Creator architecture. Eliminated the visual tree control detachment and reparenting bug that broke window controls and layout state when clicking the full screen button. Full screen mode cleanly maximizes canvas viewport by seamlessly toggling WindowState, hiding titlebar and navigation panes without disconnecting controls. Added dynamic full screen icon/symbol toggling (`FullScreen` vs `BackToWindow`) with tooltips, and a floating overlay "Exit Fullscreen" button for mouse users alongside F11 and Escape key shortcuts.
+- **Standby & Empty-State Card Harmonization**: Standardized empty-state cards across all navigation tabs (Dashboard, Topology, Switching, Wireless, Alerts, and Reports). Synchronized 520px card widths, 12px rounded borders, subtle 56x56 circular icon badges, typography scales, and unified 40px accent CTA buttons (`Configure & Run Assessment →`), ensuring cohesive visual presentation across the entire application.
+- **Process Termination Verification**: Verified clean application lifecycle shutdown with complete thread pool and background resource deallocation upon exit.
+
+---
+
+## [2.4.11] - 2026-11-23
+
+### Fixed
+
+- **Topology AP duplication & colon prefix**: Corrected Cisco AP backup parsing where show run headers (`Hostname : ...`) could be interpreted as raw config blocks, stripping colons and invalid device IDs to eliminate duplicate AP cards with leading `:` prefixes.
+- **LLDP endpoint classification**: Filtered out non-infrastructure end-user devices (workstations and laptops advertising MAC address port IDs) from topology nodes and neighbor links.
+- **FortiGate peer identification**: Added multi-line system description lookahead in LLDP detail parsing and firewall platform rules to accurately classify FortiGate security appliances as External Firewall peers instead of Unknown.
+- **AP role preservation**: Protected wireless APs (such as Catalyst CW91 series) from being misclassified as Core switches when their hostnames contain network role substrings like `CORE`.
+- **Deliverable bundle PDF export**: Resolved QuestPDF layout page budget constraints by bounding excessively long remediation CLI blocks and affected device lists in the findings appendix, preventing Conflicting size constraints export exceptions on high-finding customer assessments.
+- **Terminal artifact & OpenXML export protection**: Implemented `TerminalTextSanitizer` to resolve terminal backspaces (`0x08`), erase paging prompts (`--More--`), and purge illegal W3C XML 1.0 control characters (`0x00`-`0x1F` except `\t`, `\n`, `\r`) during log ingestion, live SSH capture, and OpenXML generation (Word, Excel, Visio), preventing `hexadecimal value 0x08, is an invalid character` export crashes.
+
+---
+
+## [2.4.10] - 2026-11-20
+
+Changes since the 2.4.3 public release.
+
+### Added
+
+- Export the arranged topology as a standalone vector PDF or an editable Visio drawing. The complete handover ZIP can include both diagrams alongside the assessment PDF, editable Word report, Markdown and available Excel inventory.
+- Reports can remember an organization, site, engineer, logo and export preferences. Clear **Include network diagrams in report exports** to omit diagrams from the assessment and handover ZIP. The detailed CLI evidence appendix has its own switch.
+- Use **Discovery coverage** to review unresolved CDP observations. The import log identifies the reporting switch, port and chassis ID. Named LLDP infrastructure peers can appear on the map, and interface-only FortiOS cards identify their source file.
+- Review captured WLAN profiles and 6 GHz client counts in Wireless, filter the AP inventory, and inspect PoE usage, optical readings and MAC flap messages in Switching when the relevant commands are available.
+
+### Changed
+
+- Fresh per-device backups use Visio Creator’s device reconciliation, role groups, card sizes, hierarchy and connector routing. Combined transcripts and older assessments can still build a diagram from assessment evidence.
+- Click a link to highlight its route and both endpoints. Move devices with grid snapping and undo or redo, or use F11 for a canvas-only view. The device tree and details pane sit below the toolbar.
+- ZIP import shows extraction progress before parsing. PDF and Word reports include clearer port and WLAN tables where data is available, and the evidence inspector can show the matching CLI section or filtered lines.
+
+### Fixed
+
+- Corrected empty Visio exports and undersized drawing pages. A drawing starts at 17 × 11 inches or larger. Attached connectors retain their bends and port labels when devices move, and parallel links use distinct attachment points.
+- Reconciled captured hostnames, switch addresses and neighbor aliases to prevent duplicate or blank cards. Unresolved MAC-only CDP observations stay in discovery coverage. Layer counts and diagram exports follow the visible topology and port-label settings.
+- Preserved device positions across layer changes and included moved devices in export bounds. Corrected cases where port-impact planning missed phones or APs on the selected switch port.
+- Fixed the WLC layer count and controller inspector for backups. Switch-only rules now respect the device platform, VTP Server findings require captured evidence, and missing CPU, memory and temperature readings are identified in switch diagnostics.
+- PDF, Word and Markdown now identify how the assessment was collected. Offline reports describe the supplied evidence, and wireless summaries distinguish missing readings from observed values.
+- The assessment PDF and Word document now print the version of the reporting engine that generated them. Earlier exports always displayed 2.4.3.
+- Handover port exports preserve captured VLANs and remote ports. A discovered AP or phone no longer receives an assumed VLAN, link state or remote interface, and two switches with missing addresses no longer share a neighbor solely because of that missing address.
+- Fixed the packaged Windows startup failure when NetHealth.Core could not be loaded. Dragging a blank part of the title bar now moves the window, and double-clicking there maximizes or restores it.
+- macOS and Linux archives built on Windows now preserve Unix paths and executable permissions for the application and installer scripts.
+
+---
+
 ## [2.4.3] - 2026-11-05
 
 ### Added

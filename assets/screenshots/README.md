@@ -1,33 +1,16 @@
-# Screenshots Guide for Network Health Reporter
+# Application screenshots
 
-This folder is configured for application screenshots featured in the GitHub `README.md` and the GitHub Pages website (`docs/index.html`).
+These images come from Network Health Reporter 2.4.11 on Windows. The opening Dashboard has no assessment loaded. The main walkthrough uses synthetic CLI captures from three switches and a wireless controller with three access points. The branding example uses a separate two-switch capture, a fictional organization and a logo supplied through Reports.
 
-### Recommended Screenshots & Dimensions
-
-1. **`topology.png`** (1920x1080 or 1600x900)
-   - **View:** Canvas Topology View
-   - **Tips:** Show a multi-tier network (Core, Distribution, Access, WLC) with clean orthogonal lines, port labels, and marquee selection active.
-
-2. **`dashboard.png`** (1920x1080 or 1600x900)
-   - **View:** Executive Dashboard View
-   - **Tips:** Show the circular health gauge (e.g. 94/100), domain sub-scores, active findings summary, and telemetry feed.
-
-3. **`inventory.png`** (1920x1080 or 1600x900)
-   - **View:** Hardware & PoE Inventory View
-   - **Tips:** Show switch stacks, dual power supplies (1100W/715W), fan modules, and PoE capacity breakdown.
-
-4. **`findings.png`** (1920x1080 or 1600x900)
-   - **View:** Audit & Remediation View
-   - **Tips:** Show prioritized findings (Critical, High, Medium, Info) with rule categories (STP, VLAN, Power, Hardware).
-
-5. **`visio_export.png`** (1920x1080)
-   - **View:** Microsoft Visio (`.vsdx`) open with the generated campus diagram and Cisco stencil shapes.
-
-### How to Enable in `README.md`
-
-In `README.md`, insert:
-```markdown
-<div align="center">
-  <img src="topology.png" alt="Network Health Reporter Topology" width="90%">
-</div>
-```
+| Screen | What to look for |
+| --- | --- |
+| [Opening Dashboard](dashboard-start.png) | The first window offers live collection, log import and the device command guide. |
+| [Offline assessment](assessment.png) | The example ZIP is selected in **Assessments → Log files**. |
+| [Dashboard after assessment](dashboard.png) | The scorecard shows a partial assessment and its coverage gaps. |
+| [Topology](topology.png) | Selecting the uplink highlights both switches and displays their ports. |
+| [Switching](switching.png) | The access switch shows a single power supply, its PoE budget and available interface diagnostics. |
+| [Wireless](wireless.png) | The controller reports three joined APs, clients on three bands, RF measurements and HA standby state. |
+| [Inspect finding](alerts.png) | A recent reload finding shows the matching line from `show version`. |
+| [Planning](planning.png) | Simulating the loss of ACCESS-EAST identifies the APs that rely on it. |
+| [Reports and branding](reports.png) | The company, site, engineer and logo are set. The diagram option is cleared and the evidence appendix is selected. |
+| [Exported assessment PDF](assessment-pdf.png) | The opening of the PDF from those settings shows the logo, company, site, score and partial-assessment label. |

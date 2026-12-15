@@ -1,273 +1,319 @@
-﻿<div align="center">
-
-<br>
-<img src="assets/logo.png" alt="Network Health Reporter Logo" width="160">
-
 # Network Health Reporter
 
-### Enterprise Campus Network Health Auditor & Multi-Tier Topology Analyzer
+Assess Cisco campus infrastructure from saved CLI captures or read-only SSH sessions. Audit operational health, verify configuration findings against raw command evidence, trace multi-hop topologies, and export presentation-grade handovers for site engineering teams.
 
-<br>
-
-[![Latest Release](https://img.shields.io/github/v/release/LazyAutomatar/Network-Health-Reporter?style=for-the-badge&labelColor=0d1117&color=38bdf8)](https://github.com/LazyAutomatar/Network-Health-Reporter/releases)
-[![License: Free to Use](https://img.shields.io/badge/License-Free_to_Use-10b981?style=for-the-badge&labelColor=0d1117)](LICENSE.md)
-[![Distribution: Closed Source | Freeware](https://img.shields.io/badge/Distribution-Closed_Source_%7C_Freeware-6366f1?style=for-the-badge&labelColor=0d1117)](LICENSE.md)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-6366f1?style=for-the-badge&labelColor=0d1117)](https://github.com/LazyAutomatar/Network-Health-Reporter/releases)
-[![Regression Tests](https://img.shields.io/badge/Tests-Automated_Regression_Suite-10b981?style=for-the-badge&labelColor=0d1117)](https://github.com/LazyAutomatar/Network-Health-Reporter/releases)
-[![Framework](https://img.shields.io/badge/.NET%208-Avalonia%20UI-8b5cf6?style=for-the-badge&labelColor=0d1117)](https://dotnet.microsoft.com/)
-
-<br>
-
-[**Download**](#download) · [**Features**](#features) · [**Screenshots**](#screenshots) · [**Hardware Support**](#supported-hardware) · [**Telemetry Commands**](#telemetry--commands-guide) · [**Changelog**](#changelog) · [**Feedback & Issues**](#feedback--support) · [**License & EULA**](#license)
-
-<br>
-
-<a href="https://github.com/LazyAutomatar/Network-Health-Reporter/releases"><img src="https://img.shields.io/badge/Download_for-Windows_x64-0078D4?style=for-the-badge&logo=windows&logoColor=white" height="38"/></a>
-<a href="https://github.com/LazyAutomatar/Network-Health-Reporter/releases"><img src="https://img.shields.io/badge/Download_for-macOS_Apple_Silicon-000000?style=for-the-badge&logo=apple&logoColor=white" height="38"/></a>
-<a href="https://github.com/LazyAutomatar/Network-Health-Reporter/releases"><img src="https://img.shields.io/badge/Download_for-macOS_Intel-555555?style=for-the-badge&logo=apple&logoColor=white" height="38"/></a>
-<a href="https://github.com/LazyAutomatar/Network-Health-Reporter/releases"><img src="https://img.shields.io/badge/Download_for-Linux_x64-FCC624?style=for-the-badge&logo=linux&logoColor=black" height="38"/></a>
-
-</div>
-
-> [!IMPORTANT]
-> **Read-only application operation**: Network Health Reporter requests diagnostic commands and can analyze supplied CLI log files offline. Its command guard blocks configuration requests from the app. Reports record the application's own command policy checks; imported files cannot establish how their source commands were collected or whether other network changes occurred.
+[![Version](https://img.shields.io/badge/version-2.4.12-0078D4.svg)](CHANGELOG.md)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555555.svg)](#download)
+[![Runtime](https://img.shields.io/badge/.NET-8.0-512BD4.svg)](https://dotnet.microsoft.com/)
+[![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](LICENSE.md)
+[![Developer](https://img.shields.io/badge/developer-Yash%20Nalawde-blue.svg)](#support-and-license)
 
 ---
 
-<div align="center">
-<img src="assets/banner.svg" alt="Network Health Reporter Banner" width="100%">
-</div>
+[Download](#download) · [Quickstart](#run-an-assessment) · [Command Guide](#what-to-capture) · [Scoring & Alerts](#scores-alerts-and-evidence) · [Diagnostics](#switching-and-wireless-diagnostics) · [Topology](#trace-the-topology) · [Planning](#plan-improvements) · [Exports & Branding](#export-a-handover) · [Handover Workbook](#read-the-handover-workbook) · [Changelog](CHANGELOG.md)
+
+<a id="screenshots"></a>
+
+![Opening Dashboard with Connect to network, Analyze log files and Command guide](assets/screenshots/dashboard-start.png)
+
+*Dashboard is the opening window. Choose **Analyze log files** for an existing backup, **Connect to network** for live SSH collection, or **Command guide** if you still need to gather the evidence. The examples below use synthetic campus data.*
+
+<a id="changelog"></a>
+
+> [!NOTE]
+> **What's New in v2.4.12**
+> - **Full Screen Presentation Parity:** Redesigned full screen topology architecture to match Visio Creator. Eliminates visual tree reparenting and control detachment issues, seamlessly hiding titlebar and navigation panes without disconnecting controls.
+> - **Dynamic Full Screen Controls:** Added bidirectional icon toggling (`FullScreen` vs. `BackToWindow`) on the toolbar and a floating overlay "Exit Fullscreen" button for mouse users alongside `F11` and `Escape` keyboard shortcuts.
+> - **Empty-State Card Harmonization:** Synchronized 520px standby cards across all navigation tabs (Dashboard, Topology, Switching, Wireless, Alerts, Reports) with standard circular icon badges, consistent typography, and unified CTA buttons.
+> - **Clean Process Termination:** Verified complete thread and background resource deallocation on application shutdown with zero lingering processes.
+> - [View complete changes in the Changelog](CHANGELOG.md)
 
 ---
 
-## <a id="screenshots"></a>Screenshots & Previews
-<sub>Drop your actual screenshots into <code>assets/screenshots/</code> to replace the preview cards below.</sub>
+## Download
 
-| 🗺️ Campus Topology & Orthogonal Routing | 📊 Executive Health Dashboard |
-| :---: | :---: |
-| <img src="assets/banner.svg" alt="Topology View Placeholder" width="100%" /><br><sub><em>Live draggable nodes, marquee multi-select, and Visio-style port labels</em></sub> | <img src="assets/banner.svg" alt="Dashboard View Placeholder" width="100%" /><br><sub><em>0–100 Weighted Site Score, category breakdowns, and real-time finding feeds</em></sub> |
+Choose the package for your operating system. All downloads are self-contained and bundle the .NET 8 runtime—no separate runtime installation is required.
 
----
-
-## <a id="features"></a>Features
-
-### 🗺️ Multi-Tier Topology & Diagramming
-* **Automated Campus Hierarchy** — Automatically categorizes nodes into **Tier 1 (Core)**, **Tier 2 (Distribution)**, and **Tier 3 (Access)** with dedicated WLC and endpoint layers.
-* **Orthogonal Bus Routing** — Non-overlapping Manhattan routing with 80px channel separation, preventing line collisions across dense enterprise switches.
-* **Multi-Token 25G/40G/100G Port Parser** — Accurately pairs high-speed uplink interfaces (`Twe`, `Ten`, `Fo`, `Hu`, `Gig`) across wrapped tabular CDP/LLDP tables.
-* **Interactive Avalonia Canvas** — Multi-node marquee box selection, Ctrl+Click selection, dragging, edge auto-scrolling, and dynamic canvas auto-expansion.
-* **Direct Visio VSDX Exporter** — Generates genuine Microsoft Visio (`.vsdx`) XML drawings with official network master stencils and shape properties.
-* **Vector PDF Export** — Save the current filtered and arranged topology as an auto-oriented A3 PDF. Assessment reports include vector overviews and overlapping detail pages for large diagrams.
-* **Reliable Layout State** — Parallel links retain separate routes, dragged positions survive layer toggles, and export bounds expand to include moved nodes.
-* **Complete CDP Switch Connections** — Observed wires are retained independently of inferred parents, preserving daisy chains, distribution paths and redundant uplinks across import, canvas and exports.
-
-### 🩺 Deep Telemetry & Risk Scoring
-* **0–100 Weighted Site Score** — Instant macro-level health indicator computed across Switching, Wireless RF, Topology, and Safety categories.
-* **STP & Loop Prevention** — Verifies Root Bridge placement, flags suboptimal priority bridges, and validates BPDU Guard / PortFast compliance.
-* **VLAN & MTU Discrepancy Checks** — Detects trunk native VLAN mismatches, MTU mismatches, and asymmetric trunk link configurations.
-* **Hardware & PoE Budgets** — Audits dual power-supply redundancy, fan module states, and PoE capacity per stack member.
-* **Wireless RF Health** — Audits Cisco Catalyst 9800 / AireOS controllers, AP channel utilization, co-channel interference, and client distribution.
-* **Assessment Coverage** — Missing or rejected command output produces coverage notes in the dashboard and reports. Scores reflect available evidence; a partial assessment does not certify full network health.
-* **Capture-Backed Alerts & Deep Auditing** — Concatenated backup jobs are split by device; timestamped captures can show growing interface discards or FCS errors. The Alerts view also reports optical RX alarms, discovery address mismatches, SNMP ACL references, credential storage forms, remote logging, SSH MAC settings, DHCP pool and relay overlap, and unused ports when supporting commands are captured.
-* **Evidence and Unknown Values** — Successful live command output is retained for evidence lookup. Missing device addresses, inventory and radio measurements remain unknown rather than receiving sample values.
-
-### 💻 Cross-Platform Native Experience
-* **Modern Avalonia Desktop UI** — Fluent dark slate aesthetic with responsive layouts, acrylic blur, and vector iconography.
-* **True Multi-Platform** — Native self-contained binaries for **Windows 10/11**, **macOS Apple Silicon (M1/M2/M3/M4)**, **macOS Intel**, and **Linux (x64 & ARM64)**.
-* **Zero Runtime Dependencies** — Ships as standalone self-contained executables; no separate .NET installation required.
-
-### 🔄 In-App Auto-Updates & Enterprise Security
-* **One-Click Update Checker** — Checks the official release manifest on GitHub from the **About** view and installs the update in one click.
-* **In-Place Upgrade & Progress** — Streams update installer packages with live progress bars and transparent status messaging.
-* **Cryptographic Verification** — Validates downloaded binary SHA-256 hashes against trusted release manifests prior to execution.
-* **PE Header Safety Interceptor** — Validates Win32 executable magic byte signatures (`MZ`) before staging or running setup.
-* **Authenticode Digital Signatures** — Recent Windows builds use a timestamped, self-signed development certificate; SmartScreen warnings remain expected. Automated production releases require a trusted, timestamped signing identity.
-* **Current release (v2.4.2)** — False-positive alert exclusion with dynamic score recalculation, editable Word (.docx) assessment exports, capture-backed interface and configuration auditing, and cleaned multi-device roadmap headings. Only the newest stable release retains binary downloads; earlier release notes and manifests remain available.
-
-### 📊 Executive Deliverables & Ingestion
-* **Offline Log Parser** — Audit air-gapped networks effortlessly by uploading arbitrary CLI show command outputs or batch log files.
-* **Live SSH Audit** — Live polling and bounded, multi-hop CDP switch traversal with a portable, master-password-protected AES-256 credential vault and Dry-Run safety verification mode. In **Assessments → Credentials**, create a vault, save named username/password presets with an optional enable secret, apply a preset to the active session, and optionally try unlocked presets when SSH authentication fails. Name a preset after a device IP or hostname to use it for that device during discovery. Existing Windows per-host credentials can be imported explicitly on the original Windows account; the original files are preserved. The vault stays locked after app restart, and an unrecoverable master password cannot be reset without losing access to saved presets.
-* **Handover Excel Exporter (`.xlsx`)** — 6 pre-formatted executive worksheets (Audit Summary, Topology Matrix, Full Hardware Inventory, Best Practices, and Findings).
-* **Executive PDF Report** — C-level PDF audit report with embedded high-resolution vector diagrams and prioritized action plans.
-
----
-
-## <a id="download"></a>Download & Installation
-
-Get the latest production release for your platform from the [**GitHub Releases**](https://github.com/LazyAutomatar/Network-Health-Reporter/releases) page.
-
-| Platform | Package | Architecture | Description |
+| Platform | Architecture | Package | How to Start |
 | :--- | :--- | :--- | :--- |
-| **Windows** | `NetworkHealthReporter.exe` | x64 (64-bit) | Portable single-file executable (no install required) |
-| **Windows** | `NetworkHealthReporter_Setup.exe` | x64 (64-bit) | Standard Windows Installer with Desktop & Start Menu shortcuts |
-| **Windows** | `NetworkHealthReporter-win-x64.zip` | x64 (64-bit) | Portable zip archive |
-| **macOS** | `NetworkHealthReporter-osx-arm64.zip` | Apple Silicon (M1/M2/M3/M4) | Native `.app` bundle optimized for Apple Silicon |
-| **macOS** | `NetworkHealthReporter-osx-x64.zip` | Intel x64 | Native `.app` bundle for Intel Macs |
-| **Linux** | `NetworkHealthReporter-linux-x64.tar.gz` | x64 (AMD64) | Tarball with desktop launcher & installer script |
-| **Linux** | `NetworkHealthReporter-linux-arm64.tar.gz` | ARM64 (aarch64) | Tarball for ARM64 Linux systems (e.g. Raspberry Pi 5) |
+| **Windows** | x64 (Installer) | `NetworkHealthReporter_Setup.exe` | Run the setup wizard; launches from Start menu or Desktop shortcut. |
+| **Windows** | x64 (Portable) | `NetworkHealthReporter-win-x64.zip` | Extract the entire ZIP to a folder and execute `NetworkHealthReporter.exe`. |
+| **macOS** | Apple Silicon | `NetworkHealthReporter-osx-arm64.zip` | Extract archive, drag `NetworkHealthReporter.app` to `/Applications`. |
+| **macOS** | Intel x64 | `NetworkHealthReporter-osx-x64.zip` | Extract archive, drag `NetworkHealthReporter.app` to `/Applications`. |
+| **Linux** | x64 | `NetworkHealthReporter-linux-x64.tar.gz` | Extract, `chmod +x NetworkHealthReporter`, and run `./NetworkHealthReporter`. |
+| **Linux** | ARM64 | `NetworkHealthReporter-linux-arm64.tar.gz` | Extract, `chmod +x NetworkHealthReporter`, and run `./NetworkHealthReporter`. |
 
-### Quick Start by OS
-
-#### Windows
-Simply download `NetworkHealthReporter.exe` and double-click to launch. Alternatively, download and run `NetworkHealthReporter_Setup.exe` for system integration.
-
-#### macOS
-1. Download `NetworkHealthReporter-osx-arm64.zip` (for M-series Macs) or `-osx-x64.zip` (for Intel Macs).
-2. Extract the archive and drag `NetworkHealthReporter.app` to your `/Applications` folder.
-3. If macOS displays an unidentified developer prompt on first launch, open Terminal and run:
-   ```bash
-   xattr -cr /Applications/NetworkHealthReporter.app
-   ```
-
-#### Linux
-1. Download and extract the archive:
-   ```bash
-   tar -xzf NetworkHealthReporter-linux-x64.tar.gz
-   cd NetworkHealthReporter-linux-x64
-   chmod +x NetworkHealthReporter
-   ./NetworkHealthReporter
-   ```
-2. *(Optional)* Run `./install.sh` to install to `~/.local/bin` and create an application launcher.
-
----
-
-## <a id="supported-hardware"></a>Supported Hardware
-
-Network Health Reporter parses standard Cisco IOS, IOS-XE, and AireOS telemetry across modern and legacy campus infrastructure:
-
-* **Core & Distribution Layer**: Cisco Catalyst 9600, 9500, 9400, 9300X, 6800, 6500 series, Cisco Nexus 9000/7000 (campus core mode).
-* **Access Layer**: Cisco Catalyst 9300, 9200, 9200L, 9200CX, 3850, 3650, 2960-X, 2960-XR, 3560-CX series.
-* **Wireless Controllers (WLC)**: Cisco Catalyst 9800 Series (9800-80, 9800-40, 9800-L, 9800-CL virtual), Cisco 5520, 3504, 8540 AireOS Controllers.
-* **Access Points**: Cisco Catalyst 9100 Series (9105, 9115, 9120, 9124, 9130, CW9162/64/66), Cisco Aironet 1800/2800/3800/4800 Series.
-* **Endpoints & Telephony**: Cisco Unified IP Phones (7800, 8800, 7900 series), Video Webex endpoints, connected IoT gateways.
-
----
-
-## <a id="telemetry--commands-guide"></a>Telemetry & Commands Guide
-
-For **offline audits**, open **Assessments → Commands** and copy the profile for each device family. The Catalyst IOS-XE profile includes the application's 19 baseline coverage commands and 8 additional diagnostics. The Catalyst 1000, SG/SF/CBS and router profiles use shorter device-specific lists. The Catalyst 9800 WLC profile has 11 coverage commands and 2 optional identity/resource commands; direct AP inventory uses 3 commands. Run only the matching block on each device and save the full command output to `.txt` or `.log`, including command headers and unsupported responses. The app distinguishes missing applicable output from commands a device explicitly rejects. Running configuration and other captures may contain secrets; keep raw logs private.
+[View all available release packages and checksums](https://github.com/LazyAutomatar/Network-Health-Reporter/releases)
 
 > [!TIP]
-> The parser automatically extracts the device hostname, management IP, model platform, and uplink paths even if all commands are concatenated into a single master log file.
+> - **Appearance & Scaling:** Switch between Dark, Light, or System Default themes under **Assessments → Appearance**. Use <kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>-</kbd> or the header zoom pill for high-DPI scaling.
+> - **Windows SmartScreen:** Windows packages are signed with a development certificate; click *More info → Run anyway* if prompted.
+> - **About & System:** View installed version, platform details, and verify updates against the release feed.
 
 ---
 
-## <a id="changelog"></a>Changelog & Release History
+## Run an assessment
 
-Official production releases and package distributions are hosted on [LazyAutomatar/Network-Health-Reporter](https://github.com/LazyAutomatar/Network-Health-Reporter).
+```
+  ┌──────────────────┐      ┌──────────────────┐      ┌──────────────────┐      ┌──────────────────┐
+  │  1. Ingestion    │ ───► │  2. Correlation  │ ───► │  3. Diagnostics  │ ───► │  4. Deliverables │
+  │  CLI Logs or SSH │      │  Rules & Scores  │      │  Topology & Map  │      │  PDF, Word, XLSX │
+  └──────────────────┘      └──────────────────┘      └──────────────────┘      └──────────────────┘
+```
 
-### [2.4.3] - 2026-11-05
-* **Multi-Branch Release Consolidation** -- Fully integrated offline rule engine enhancements, native Word (.docx) reporting, device-family command catalog parity, responsive alert controls, credential vault UI compatibility, and row-level false-positive alert dismissal.
-* **Configuration Drift False-Positive Suppression** -- Enhanced `RunningConfigDifferenceRule` (`MGMT-OPS-003`) to filter Cisco IOS `banner` delimiter artifacts (`^C` control characters and caret delimiters) between `nvram:startup-config` and `system:running-config`, eliminating phantom drift alerts after `write memory`.
-* **Self-Healing CI Release Pipeline** -- Added automated fallback to self-signed development certificates in the GitHub Actions release workflow when commercial Authenticode signing secrets are not supplied, ensuring dependable unattended cross-platform packaging.
+1. **Ingest Assessment Data:**
+   - From the **Dashboard**, choose **Analyze log files**. In **Assessments → Log files**, click **Browse Log Files** and select your CLI transcript files (`.txt`, `.log`, `.out`) or a ZIP archive containing them.
+   - *Best Practice:* Keep one capture file per device to associate hostnames, interface states, and diagram layouts cleanly. Multi-device concatenated logs are also automatically split.
+2. **Execute Analysis Pipeline:**
+   - Click **Run Offline Assessment**. The progress bar tracks archive extraction and parsing, landing directly on the executive scorecard.
+   - Check **Assessment Coverage** immediately to verify which devices or command blocks were missing or incomplete.
+3. **Inspect Findings & Diagnostics:**
+   - Open **Alerts → Inspect CLI** to examine the exact raw command output that triggered each finding.
+   - Navigate to **Switching** or **Wireless** to drill into telemetry, and use **Topology** to trace physical cabling and uplinks.
+4. **Export Client Handover:**
+   - Navigate to **Reports**. Enter site metadata, configure optional branding, choose your diagram inclusion settings, and export the assessment PDF, Word document, or complete deliverable ZIP.
 
-### [2.4.2] - 2026-11-02
-* **False-Positive Alert Exclusion & Dynamic Recalculation** -- Added row-level alert dismissal in the Alerts center and inspection dialogs with dynamic score deduction recalculation and instant synchronization across all report formats (Markdown, Word .docx, PDF, Excel .xlsx, and CSV).
-* **Editable Word (.docx) Handover Assessment** -- Added native Word report export alongside Markdown, PDF, and Excel, featuring structured executive summaries, findings with raw CLI evidence, and multi-device remediation roadmaps.
-* **Capture-Backed Interface & Configuration Auditing** -- Added deep parsing for concatenated backup files, optical SFP RX alarm thresholds, DHCP relay/lease overlap detection, semantic config drift, discovery address mismatches, remote STP root detection, and reversible credential exposure.
-* **Clean Alert Titles & Multi-Device Roadmap Normalization** -- Generalized finding titles and grouped roadmap table headings in PDF and Word reports, keeping specific switch hostnames exclusively in affected device lists.
+<details>
+<summary><b>View the offline import screen</b></summary>
 
-### [2.4.1] - 2026-10-28
-* **11-Page PDF Executive Reporting & Centered Topology** â€” Condensed assessment reporting from 19 to 11 pages with zero telemetry loss. Page 1 features a centered distribution schematic with visual AP count badges ([N APs]), full vector appendix, equal-width health-band KPI cards, severity strip, and consolidated multi-device remediation roadmap.
-* **Offline Assessment Rule Engine & Telemetry Integrity** â€” 26 deterministic campus assessment rules across 6 core operational categories with percentage-based health scores and objective Pass/Warn/Fail classifications. Fixed STP Root Guard, PSU redundancy, dynamic stack ring degradation, and CleanAir telemetry validation.
-* **Alerts Center & Flagged CLI Evidence** â€” Revamped roadmap view into an enterprise switch health parser Alerts Center with severity filters, instant search, and one-click copyable raw CLI terminal inspect evidence.
-* **Evidence-Backed Network Planning Panel** â€” Added observed switch/port impact simulation, live capacity history, engineer effort estimates, and advisory remediation ordering with command evidence.
-* **Live and Offline Assessment Parity** â€” Aligned Catalyst configuration collection and role detection, preserved backup AP identity, suppressed faults from uncaptured uptime, PSU and STP data, and deduplicated shared-port speed reviews.
-### [2.3.1] - 2026-10-26
-* **Live Device Compatibility** — Uses SG/CBS paging and a supported command set for Small Business switches; routers receive a focused command set and ISR/ASR CDP neighbors can be traversed.
-* **Accurate Coverage** — Standalone switches no longer require StackWise output, while an unreachable device is reported once with its SSH collection reason.
+![Assessments with the Log files tab open, a sample ZIP selected, and the Run Offline Assessment button ready](assets/screenshots/assessment.png)
 
-### [2.3.0] - 2026-10-26
-* **CDP Discovery & Credentials** — Counts APs behind SG/C1000 switches, keeps observed link port labels, traverses downstream neighbors, and provides a portable credential vault.
+</details>
 
-### [2.2.1] - 2026-10-23
-* **Router Chassis Identity & Topology** — Reads chassis PID and serial from inventory, preserves Router role across topology canvas and Excel handover workbooks, counts captured physical interfaces accurately, and avoids inferred router-to-core links without neighbor evidence.
-* **Release Asset Retention** — Added automated public asset pruning to keep the newest stable build and preserve all release records, tags, manifests, and logs while removing obsolete binary packages.
+### Live collection and credentials
 
-### [2.2.0] - 2026-10-23
-* **Infrastructure Link Speed Auditing** — Checks observed switch and AP neighbor links for sub-gigabit negotiation against endpoint and media capability, separating infrastructure trunk degradation from data-port review. Discovered IP-phone and shared phone/PC ports are automatically excluded.
-* **Vector Topology & Detailed PDF Pages** — Generates auto-sized vector topology diagrams and overlapping landscape detail pages for large topologies in assessment PDF exports.
-* **Topology Usability & Manhattan Bus Routing** — Implemented indexed corridor search around all node cards, visible-node search, clickable link inspection, and complete wrapped hostnames.
-* **Evidence-Backed Diagnostics & Scoped Remediation** — Removed generic/guessed configuration commands and raw dump clutter. Replaced with read-only verification checks, actual captured command evidence, and conditional, scoped templates with verified Cisco documentation references.
+For real-time discovery and assessment without pre-staged logs, navigate to **Assessments → Live SSH**, enter a seed switch IP or hostname, and select an assessment profile:
 
-### [2.1.0] - 2026-10-23
-* **CDP Connectivity Fix (BUG-01)** — Preserve every observed switch connection instead of collapsing the topology into one parent per switch. Reciprocal access neighbors no longer discard the distribution path; parallel ports and redundant uplinks remain intact.
-* **Regression Coverage** — Wrapped CDP tables, reverse import order, core reachability and exported Visio endpoints are checked automatically. Reimport original captures to rebuild assessments created by older versions.
-* **Release Verification** — Scripts validate published package metadata and installer checksums, and compare public README/changelog content with release sources.
+| Profile | Scope & Operational Behavior |
+| :--- | :--- |
+| **Full Campus Audit** | Begins at the seed switch, discovers neighbor switches via CDP/LLDP across multi-hop links, executes diagnostic commands, and queries discovered wireless controllers. Direct AP inventory fills telemetry gaps when controllers are unreachable. |
+| **Core Switch Diagnostics Only** | Gathers comprehensive diagnostics exclusively from the specified seed switch for targeted audits. |
+| **Dry Run Safety Simulation** | Validates credentials, command sequences, and parsing locally with zero device interaction. |
 
-### [2.0.8] - 2026-10-23
-* **Assessment Integrity** — Removed fabricated fallback addresses, inventory, RF readings and sample report content; retained successful live command evidence and disclosed incomplete command coverage.
-* **Topology & Reports** — Added vector A3 topology PDF export and readable detail pages in assessment PDFs; fixed parallel-link routing, dragged bounds, layer-toggle position retention and invalid endpoints.
-* **Desktop Usability** — Simplified report exports, added Fit diagram, bundled fonts, and clarified build, platform and discovery-scope information.
-* **Merged Release** — Includes all changes from the assessment review and backend branches, including the v2.0.7 Visio identity fix. See the [full changelog](CHANGELOG.md) for release details.
-
-### [2.0.7] - 2026-10-23
-* **Visio Neighbor Identity (BUG-01)** — Preserved distinct hyphenated and underscored hostnames, unified CDP FQDN/serial matching, and prevented arbitrary matches for ambiguous abbreviated names.
-
-### [2.0.6] - 2026-10-21
-* **Solo Project Attribution & Branding Cleanse** — Purged all legacy corporate references across the entire codebase, EULA, packaging, and release pipelines to establish solo project ownership by Yash Nalawde.
-* **Dynamic Release Notes Synchronization** — Automatically extracts release notes directly from `CHANGELOG.md` into `update_manifest.json` on publish, and dynamically injects incoming release notes into the in-app Changelog History viewer so newer notes are previewed before updating.
-* **High-Contrast Theme-Aware Version Tags** — Replaced hardcoded white foreground on version badges with theme-aware `TextFillColorPrimaryBrush` and accent outline on subtle background, guaranteeing WCAG AAA readability in Dark and Light themes.
-* **Certificate Metadata** — Updated code-signing certificate identity to `Network Health Reporter / Yash Nalawde`.
-
-### [2.0.5] - 2026-10-21
-* **Developer Attribution** — Maintained author attribution as Yash Nalawde across title bar pill and About view with direct links to the LazyAutomatar release repository and issue tracker.
-
-### [2.0.4] - 2026-10-21
-* **Silent Background Auto-Updater** — Inno Setup configured with `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS` and automatic silent relaunch, enabling true zero-friction in-place upgrades.
-* **In-App Release Changelog Viewer** — Expandable "Release Changelog & History" card and viewer directly in the **About** view for offline release notes inspection.
-* **Developer Attribution** — Preserved author details as Yash Nalawde across the title bar pill and About view with direct links to the official LazyAutomatar release channel and issue tracker.
-* **Title Bar Spacing Optimization** — Added 78px clearance on macOS for native Apple traffic light window controls, and 142px gutter on Windows with unified 28px pill height and 14px rounded corners.
-
-### [2.0.3] - 2026-10-21
-* **Authenticode Digital Code Signing** — Automated Authenticode signing pipeline in `publish-all.ps1` signing both standalone binaries (`NetworkHealthReporter.exe`) and installer wizards (`NetworkHealthReporter_Setup.exe`) with Authenticode signatures.
-* **Enterprise Certificate Export** — Exports the public `NetworkHealthReporter_CodeSigning.cer` for signature inspection and administrator-managed deployment. This does not establish public SmartScreen reputation or change workstation trust automatically.
-* **Official End-User License Agreement (EULA)** — Added formal `EULA.txt` governing enterprise freeware usage, distribution rights, and read-only non-invasive guarantees. Integrated into Inno Setup installation wizard.
-* **Automated Public Repository Sync** — CI pipeline automatically synchronizes `README.md`, `EULA.txt`, `LICENSE.md`, `CHANGELOG.md`, and visual release assets to the public release repository (`LazyAutomatar/Network-Health-Reporter`).
-
-### [2.0.2] - 2026-10-21
-* **Resilient Update Pipeline** — Extended manifest check timeout to 60s and binary download timeout to 10 minutes to support high-latency, metered, or filtered enterprise WAN networks.
-* **Proxy & HTTP Compression** — Added system default `WebProxy` discovery (`UseProxy = true`) and automated GZip/Deflate payload decompression.
-* **CI Test Suite Hardening** — Resolved port binding race conditions in `DeviceSessionTests` across automated GitHub Actions runners.
-
-### [2.0.1] - 2026-10-21
-* **In-App Auto-Update Checker** — In-app notification and one-click upgrade installation directly from the **About** view.
-* **Cryptographic Verification** — Validates binary payload integrity against SHA-256 hashes published in release manifests prior to staging or execution.
-* **PE Header Safety Interceptor** — Validates Win32 executable magic byte signatures (`MZ`) before executing setup processes.
-
-### [2.0.0] - 2026-10-20
-* **Avalonia UI 11.2 Desktop Architecture** — Cross-platform desktop interface featuring fluent dark slate aesthetic, acrylic accents, and high-DPI scaling.
-* **Multi-Tier Campus Topology Engine** — Automated hierarchy categorization across Tier 1 (Core), Tier 2 (Distribution), and Tier 3 (Access) with WLC and AP layers.
-* **Orthogonal Manhattan Bus Routing** — Collision-free orthogonal routing with 80px channel separation, eliminating overlapping links across dense enterprise networks.
-* **Multi-Token 25G/40G/100G Port Parser** — Resilient CDP/LLDP port pair resolution across modern multi-speed uplinks (`Twe`, `Ten`, `Fo`, `Hu`, `Gig`).
-* **0–100 Weighted Site Health Scoring** — Instant health composite across Switching, Wireless RF, Topology redundancy, and Network Safety.
-* **Native Microsoft Visio VSDX Exporter** — Direct export to genuine Microsoft Visio (`.vsdx`) diagrams with official network master stencils.
-* **Executive PDF & Handover Excel Exporters** — High-resolution QuestPDF executive audit reports and 6-sheet formatted Excel workbooks.
-* **Multi-Platform Native Binaries** — Standalone self-contained packages for Windows x64, macOS Apple Silicon (ARM64), macOS Intel (x64), and Linux (x64/ARM64).
-
-> Complete change history is tracked in [CHANGELOG.md](CHANGELOG.md).
+> [!NOTE]
+> **Read-Only Command Guard & Vault Security:**
+> All live commands pass through a deterministic, strictly enforced read-only guard that rejects configuration commands. Passwords and enable secrets are encrypted locally using **AES-256-GCM** with a master password under **Assessments → Credentials**.
 
 ---
 
-## <a id="feedback--support"></a>Feedback & Issue Reporting
+<a id="telemetry--commands-guide"></a>
+<a id="supported-hardware"></a>
+<a id="device-coverage"></a>
 
-Network Health Reporter is a closed-source freeware tool maintained for the network engineering community. While the source codebase is proprietary, the software is public and **100% free for everyone**.
+## What to capture
 
-We welcome user feedback, bug reports, and hardware requests:
+**There is no minimum command count or licensing barrier to unlock a report.** The analysis engine processes whatever valid CLI output is provided, generating partial assessments when data is incomplete.
 
-1. **Report Bugs & Regressions:** Open a ticket on our [GitHub Issue Tracker](https://github.com/LazyAutomatar/Network-Health-Reporter/issues).
-2. **Request Hardware & Command Support:** If you have newer switch platforms (e.g. Cisco Catalyst 9600 Sup-2) or specific WLC models, submit sanitized CLI show command snippets via GitHub Issues.
-3. **Feature Requests:** Share ideas for new reporting formats, scoring rules, or topology visualizers.
+To ensure comprehensive scoring, run the recommended profile for each device family. Command scripts can be copied directly from **Assessments → Commands** or via the **Command guide** button on the Dashboard.
+
+> [!TIP]
+> **Single-Click Global Script Generation:**
+> In **Assessments → Commands**, click the accent button **Copy All Commands** to copy a single master script containing all six device profiles separated by clear device-family comment banners.
+
+| Device Family & Action | Baseline Coverage | Additional Detail | Primary Telemetry Extracted |
+| :--- | :---: | :---: | :--- |
+| **Catalyst IOS-XE switch**<br>`Copy Catalyst IOS-XE` | 20 | 11 | Hardware health, optics, interface error counters, StackWise rings, PoE budgets, spanning tree, and CDP/LLDP neighbors. *(Stack commands automatically excluded on standalone switches).* |
+| **Catalyst 1000**<br>`Copy C1000` | 10 | 0 | Chassis identity, port configurations, interface errors, spanning-tree roots, and neighbor discovery. |
+| **Small Business SG/SF/CBS**<br>`Copy SG/SF/CBS` | 5 | 0 | Firmware version, hardware inventory, port status, and CDP neighbor topology. |
+| **Cisco router**<br>`Copy Router` | 5 | 0 | Platform model, interface IP addressing/states, and Layer 2 neighbors. |
+| **Catalyst 9800 controller**<br>`Copy WLC Commands` | 11 | 4 | Controller redundancy/HA, AP fleet inventory, joined AP operational state, WLAN profiles, client counts, and RF metrics. |
+| **Direct Cisco AP**<br>`Copy AP Commands` | 3 | 0 | AP-COS/IOS firmware, hardware serial numbers, and active CAPWAP controller association. |
+
+### Capture Best Practices
+
+```text
+ACCESS-EAST#show inventory
+NAME: "Gi1/0/1", DESCR: "1000BaseSX SFP"
+PID: GLC-SX-MMD , VID: V01 , SN: DEMO-OPTIC-20
+ACCESS-EAST#show interfaces status
+Port      Name               Status       Vlan       Duplex  Speed  Type
+Gi1/0/1   Campus uplink      connected    trunk      a-full  a-1000 1000BaseSX SFP
+```
+
+> [!IMPORTANT]
+> **Capture full command outputs including prompt and errors:**
+> - Keep prompt banners (e.g. `SWITCH#`) and command headers intact so the parser can associate commands with specific devices.
+> - Do not strip unsupported command responses (e.g. `% Invalid input detected`). The engine uses rejection banners to intelligently exclude unsupported checks from the device's applicable coverage denominator.
+> - Check **Assessment Coverage** after import to identify any empty outputs or skipped commands.
 
 ---
 
-## <a id="license"></a>License & Terms of Use
+<a id="features"></a>
 
-Network Health Reporter is provided as **Closed Source Freeware — Free for Personal and Commercial Enterprise Use**. 
+## Scores, alerts and evidence
 
-You are free to download, install, run, and distribute unmodified binary copies of this software across your organization without license fees or subscription costs. See the [LICENSE.md](LICENSE.md) and [EULA.txt](EULA.txt) files for complete terms of use.
+The campus site health score is a composite index computed from three core architectural pillars:
 
-<div align="center">
-<br>
-<sub>Crafted with precision for enterprise network engineering teams worldwide.</sub>
-</div>
+$$\text{Site Score} = (\text{Wireless} \times 0.40) + (\text{Switching} \times 0.35) + (\text{Resilience} \times 0.25)$$
+
+The Dashboard presents individual category health gauges, device counts, active finding counts, and total assessment duration.
+
+![Dashboard after importing the sample backup, showing the assessment status, site score, coverage notice and active findings](assets/screenshots/dashboard.png)
+
+### Severity Deductions & Status Ratings
+
+Each category score starts at 100 points, with deductions applied for active anomalies identified by the scoring engine:
+
+| Finding Severity | Penalty Points | Operational Significance |
+| :--- | :---: | :--- |
+| **Critical** | -25.0 pts | Service-impacting outages (e.g. StackWise split-brain, PoE budget exhaustion, downed uplinks). |
+| **High** | -15.0 pts | Redundancy loss or imminent risk (e.g. power supply failure, half-ring loop, WLC HA split). |
+| **Medium** | -5.0 pts | Performance degradation or configuration risk (e.g. duplex mismatch, STP root priority conflict). |
+| **Low** | -2.0 pts | Minor hygiene or non-critical errors (e.g. missing interface descriptions, cosmetic syslog events). |
+| **Info** | 0.0 pts | Informational inventory observations and discovery context. |
+
+The composite **Site Score** determines the site health status:
+- **`PASS`** (Green): Composite score $\ge 85.0$ with **0 Critical** and **0 High** findings.
+- **`WARN`** (Amber): Composite score $70.0 - 84.9$, or any category containing an unresolved **High** finding.
+- **`FAIL`** (Red): Composite score $< 70.0$, or any category containing an active **Critical** finding.
+
+### Evidence Verification & Rule Engine
+
+- **Inspect CLI:** Every finding links directly to the raw CLI excerpt that triggered it, including threshold comparisons and remediation commands.
+- **Rule Engine Auditing:** The deterministic rule engine evaluates 26+ best practices across spanning tree (Root Guard, BPDU Guard), EtherChannel negotiation, DHCP snooping/relays, SNMP security, SSH version, cleartext credentials, remote syslog, and running vs. startup configuration drift.
+- **Counter Trend Analysis:** Two dated captures of the same interface allow the engine to distinguish active incrementing CRC/FCS discards from historic inactive errors.
+- **False-Positive Management:** Findings can be dismissed with audit notes, immediately updating the report and recalculating score deductions. Dismissed findings can be restored at any time.
+
+> [!NOTE]
+> **Deterministic Rules vs. Numerical Health Scoring:**
+> The 26+ deterministic best-practice checks evaluated by the `RuleEngine` are merged into **Alerts**, **Evidence**, and client reports as operational advisories. Under the Reporter architecture, these rule findings **do not decrement the numerical Site Score**—numerical health scores are calculated strictly from agent telemetry anomalies by the `ScoringEngine`.
+
+<details>
+<summary><b>View the evidence behind a finding</b></summary>
+
+![Inspect finding showing the captured switch output and checks for a recent reload in the sample assessment](assets/screenshots/alerts.png)
+
+</details>
+
+---
+
+## Switching and wireless diagnostics
+
+Comprehensive operational diagnostics are organized into dedicated fleet workspaces:
+
+| Workspace | Key Diagnostic Capabilities |
+| :--- | :--- |
+| **Switching** | - **Chassis Overview:** Serial, firmware release, uptime, CPU, memory, and temperature sensors.<br>- **Catalyst 9200 / 9300 Dashboard:** Dedicated hardware inspection for modern enterprise Catalyst switches.<br>- **Stacking:** StackWise member priority, role, ring state, and half-ring loop warnings.<br>- **Power & PoE Budgets:** Dual power-supply status, PoE total available watts, consumed watts, remaining headroom, and active Powered Device (PD) counts.<br>- **Optical DDM Telemetry:** SFP transceiver optical Rx/Tx power (dBm), temperature, voltage, and bias current.<br>- **Interface Errors & Security:** CRC/FCS discards, err-disabled ports, speed/duplex mismatches, CoPP CPU drop counters, and MAC address flapping syslog events (`%SW_MATM-4-MACFLAP_NOTIF`). |
+| **Wireless** | - **WLC High Availability:** Redundancy state (SSO HA), standby unit pairing, `STANDBY HOT` pill indicators, and switchover history.<br>- **Platform Health:** Control plane CPU/memory load, crash logs, and platform licensing.<br>- **AP Fleet Management:** Search by AP name; filter by joined, offline, or flapping status.<br>- **RF & Band Telemetry:** Client distribution across 2.4 GHz, 5 GHz, and 6 GHz bands, CleanAir spectrum metrics, rogue AP detection, and WLAN SSID security profiles. |
+
+<details>
+<summary><b>View switch inspection and wireless controller dashboard</b></summary>
+
+![Switch inspection for ACCESS-WEST with chassis health, StackWise status, power redundancy, PoE and interface diagnostics](assets/screenshots/switching.png)
+
+![Wireless dashboard for the example controller with joined access points, client bands, RF measurements and standby state](assets/screenshots/wireless.png)
+
+</details>
+
+---
+
+## Trace the topology
+
+The interactive topology engine maps network hierarchy, interconnects, and endpoint placements using Visio Creator parity:
+
+![Selected uplink between ACCESS-EAST and CORE-01, highlighted on the canvas with both ports shown in Link details](assets/screenshots/topology.png)
+
+- **Interactive Tracing:** Click any link to highlight the complete route, inspect local and remote interface names, view port speeds, and focus endpoint devices.
+- **Multi-Layer Filtering:** Toggle visibility layers for Core/Distribution, Access Switches, Wireless APs, IP Phones, and WLC controllers.
+- **Visio Creator Reconciliation:** Backups automatically resolve chassis serials, hostnames, and neighbor relationships to generate standardized tiered layouts.
+- **Visio Connector Bend Locking:** Exported `.vsdx` diagrams apply OpenXML `ConFixedCode=2` to all dynamic connectors, locking orthogonal doglegs and endpoint stubs so shapes can be repositioned in native Microsoft Visio without scrambling connector routes.
+- **Canvas Operations:** Drag devices with grid snapping, box-select multiple cards, undo/redo moves, and use **Fit diagram** to center.
+- **Canvas-Only Mode:** Press <kbd>F11</kbd> to expand the canvas into a borderless presentation view (hiding navigation and sidebars); press <kbd>Esc</kbd> to return.
+- **Discovery Coverage:** Inspect unmanaged switches or unresolved CDP/LLDP neighbors directly in the import log to identify phantom or unmapped devices.
+
+---
+
+## Plan improvements
+
+Navigate to **Reports → Network improvement planning** to simulate network changes and prioritize remediation:
+
+- **Impact & Blast Radius Simulation:** Select any switch or port to model which downstream devices, APs, or IP phones would lose connectivity to the core, accounting for alternate redundant links.
+- **Capacity & Lifecycle Planning:** Review available PoE budget, unassigned access ports, and interface utilization trends (persists up to 90 days from live scans).
+- **Remediation Work Orders:** Input engineering effort estimates (in hours) to generate a prioritized, cost-weighted remediation roadmap.
+
+<details>
+<summary><b>View access switch failure impact simulation</b></summary>
+
+![Network improvement planning showing the access points downstream of the selected access switch in the example topology](assets/screenshots/planning.png)
+
+</details>
+
+---
+
+## Export a handover
+
+Generate client-ready documentation and operational handovers directly from **Reports**.
+
+### Report Identity & Organization Branding
+
+Under **Reports → Report identity and branding (optional)**, tailor the presentation for formal client handovers:
+- **Organization or company name:** Appears in report titles, executive summaries, and running headers.
+- **Site or campus name:** Dynamically identifies the evaluated campus.
+- **Assessing engineer:** Fills the technical sign-off block.
+- **Custom Logo:** Click **Select logo…** to embed a logo (PNG, JPEG, BMP, or WebP). The engine preserves native aspect ratios across PDF, Word, and Excel. Leaving fields blank reverts cleanly to standard headings.
+
+![Reports with the example organization, site, assessing engineer and logo selected, the CLI evidence appendix enabled and network diagrams cleared](assets/screenshots/reports.png)
+
+### Handover Deliverables Matrix
+
+| Deliverable | Format | Description & Contents |
+| :--- | :---: | :--- |
+| **Assessment PDF** | `.pdf` | Comprehensive formal report with executive summary, health scores, coverage tables, findings, remediation roadmap, and optional CLI evidence appendix. |
+| **Editable Word Report** | `.docx` | Complete assessment report formatted with native Word tables, corporate styles, headings, and branding for customized client delivery. |
+| **Technical Markdown** | `.md` | Plaintext Markdown documentation with embedded Mermaid topology diagrams, ideal for internal knowledge bases or Git repositories. |
+| **Handover Excel Workbook** | `.xlsx` | Structured operations workbook containing 9 distinct sheets covering device assets, port mapping, full port configs, SFPs, APs, coverage, and findings. |
+| **Individual CSV Audits** | `.csv` | Five raw tabular exports: switch details, complete port configurations (all physical ports, connected and shut), port mapping, transceiver inventories, and AP fleet. |
+| **Standalone Network Diagrams** | `.pdf` / `.vsdx` | High-resolution vector PDF diagram and fully editable Microsoft Visio (`.vsdx`) drawing with `ConFixedCode=2` bend-locked connectors, dynamic shapes, and port labels. |
+| **Complete Deliverable ZIP** | `.zip` | Single turnkey archive bundling PDF, Word, Markdown, Excel, Visio, and standalone diagram files in one unified package. |
+
+When generating the turnkey **Complete Deliverable ZIP**, the exporter packages standardized, numbered client deliverables:
+- `01_Executive_and_Technical_Report.pdf`: Formal client report with executive scorecard and technical appendices.
+- `02_Editable_Assessment_Report.docx`: Fully editable Microsoft Word report formatted with corporate styles and tables.
+- `03_Complete_Handover_Workbook.xlsx`: 9-worksheet operations Excel workbook with embedded site branding.
+- `04_Network_Topology_Diagram.vsdx`: Standalone editable Microsoft Visio diagram with fixed connector routing.
+- `04_Network_Topology_Diagram.pdf`: High-resolution standalone vector PDF diagram.
+- `05_Assessment_Report.md`: Plaintext technical Markdown documentation with embedded Mermaid topology diagrams.
+
+> [!TIP]
+> **Generating Handover Packages Without Diagrams:**
+> Uncheck **Include network diagrams in report exports** to omit embedded maps and standalone drawing files from both individual exports and the complete deliverable ZIP, while keeping all findings, scorecards, and asset inventories fully intact.
+
+<details>
+<summary><b>View sample branded assessment PDF</b></summary>
+
+![Opening of an assessment PDF exported by Reporter, showing the example company logo, organization and site above the executive summary](assets/screenshots/assessment-pdf.png)
+
+*Example Network Services and Example Campus are fictional. This excerpt is rendered from the exported PDF.*
+
+</details>
+
+---
+
+### Read the handover workbook
+
+The generated Excel workbook (`.xlsx`) provides an operations-ready reference structured across 9 dedicated worksheets:
+
+| Worksheet | Operational Purpose | Primary Data Sources |
+| :--- | :--- | :--- |
+| **Executive Summary** | High-level scorecard, site score breakdown, fleet totals, and assessment metadata with embedded branding logo. | Synthesized scoring engine and inventory totals. |
+| **Assessment Coverage** | Detailed audit of evaluated devices, applicable command profiles, and missing or unsupported commands. | Profile command validation and device logs. |
+| **Switch Details** | Equipment inventory: Hostname, IP, chassis model, serial number, firmware version, and power redundancy. | `show version`, `show inventory`, and power status. |
+| **Port Mapping** | Inter-switch uplink mapping: Local switch/port mapped to remote neighbor hostname, IP, and remote interface. | `show cdp neighbors detail` and `show lldp neighbors detail`. |
+| **Complete Port Config** | Comprehensive port catalog: Port mode (access/trunk), configured VLAN, link status, and interface descriptions. | `show running-config` and `show interfaces status`. |
+| **SFP Inventory** | Pluggable transceiver catalog: Interface, SFP part number (PID), serial number, and active link state. | `show inventory` and `show interfaces transceiver detail`. |
+| **AP Inventory** | Wireless fleet tracking: AP name, model, IP address, Ethernet MAC, primary WLC controller, and connected switch/port. | Controller `show ap summary` and direct AP telemetry. |
+| **Audit Findings** | Filterable list of all security and resilience findings, severity ratings, impacted devices, and remediation steps. | Deterministic rule engine and anomaly analyzers. |
+| **Wireless & WLC Health** | Controller operations: High Availability (SSO) status, CPU/memory loads, WLAN profiles, and RF metrics. | WLC platform resources and operational statistics. |
+
+---
+
+<a id="feedback--support"></a>
+<a id="license"></a>
+
+## Support and license
+
+Network Health Reporter is closed-source freeware created and maintained by **Yash Nalawde**. Personal and commercial use and redistribution of unmodified official binaries are permitted under the terms of the [License](LICENSE.md) and [EULA](EULA.txt).
+
+- **Bug Reports & Feedback:** Please include application version, operating system, and sanitized CLI excerpts when submitting issues.
+- **Issue Tracker:** [GitHub Issues](https://github.com/LazyAutomatar/Network-Health-Reporter/issues)
+- **Repository:** [LazyAutomatar/Network-Health-Reporter](https://github.com/LazyAutomatar/Network-Health-Reporter)

@@ -1,9 +1,9 @@
-{
-  "version": "2.3.1",
-  "title": "Network Health Reporter v2.3.1",
-  "releaseNotes": "### Fixed\r\n- **Live device command selection**: Detect SG/CBS command syntax before setting terminal paging, use supported assessment commands for Small Business switches and routers, include ISR/ASR neighbors in CDP traversal, and limit concurrent management sessions to four.\r\n- **Assessment coverage accuracy**: Treat StackWise commands as optional on standalone switches and report a failed device visit once with its collection reason instead of listing every command as unavailable.",
-  "downloadUrl": "https://github.com/LazyAutomatar/Network-Health-Reporter/releases/download/v2.3.1/NetworkHealthReporter_Setup.exe",
-  "publishedAt": "2026-10-26T10:48:18Z",
-  "sha256": "E31128A44DAA0DED8731CA5083198120D6897A449E77C2F198810DEC7FE14A30",
-  "fileSizeBytes": 54327984
+﻿{
+    "version":  "2.4.12",
+    "title":  "Network Health Reporter v2.4.12",
+    "releaseNotes":  "### Fixed\r\n\r\n- **Full Screen Architecture (Visio Creator parity)**: Completely redesigned full screen presentation to match Visio Creator architecture. Eliminated the visual tree control detachment and reparenting bug that broke window controls and layout state when clicking the full screen button. Full screen mode cleanly maximizes canvas viewport by seamlessly toggling WindowState, hiding titlebar and navigation panes without disconnecting controls. Added dynamic full screen icon/symbol toggling (`FullScreen` vs `BackToWindow`) with tooltips, and a floating overlay \"Exit Fullscreen\" button for mouse users alongside F11 and Escape key shortcuts.\r\n- **Standby \u0026 Empty-State Card Harmonization**: Standardized empty-state cards across all navigation tabs (Dashboard, Topology, Switching, Wireless, Alerts, and Reports). Synchronized 520px card widths, 12px rounded borders, subtle 56x56 circular icon badges, typography scales, and unified 40px accent CTA buttons (`Configure \u0026 Run Assessment →`), ensuring cohesive visual presentation across the entire application.\r\n- **Process Termination Verification**: Verified clean application lifecycle shutdown with complete thread pool and background resource deallocation upon exit.",
+    "downloadUrl":  "https://github.com/LazyAutomatar/Network-Health-Reporter/releases/download/v2.4.12/NetworkHealthReporter_Setup.exe",
+    "publishedAt":  "2026-12-15T08:50:13Z",
+    "sha256":  "3F63DECD8995EEF28A8C548F37A1FB4B69BEE80412A23BAE38BC37EDC9416CF7",
+    "fileSizeBytes":  54626104
 }
