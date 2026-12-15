@@ -1,0 +1,9 @@
+{
+  "version": "2.3.1",
+  "title": "Network Health Reporter v2.3.1",
+  "releaseNotes": "### Fixed\r\n- **Live device command selection**: Detect SG/CBS command syntax before setting terminal paging, use supported assessment commands for Small Business switches and routers, include ISR/ASR neighbors in CDP traversal, and limit concurrent management sessions to four.\r\n- **Assessment coverage accuracy**: Treat StackWise commands as optional on standalone switches and report a failed device visit once with its collection reason instead of listing every command as unavailable.",
+  "downloadUrl": "https://github.com/LazyAutomatar/Network-Health-Reporter/releases/download/v2.3.1/NetworkHealthReporter_Setup.exe",
+  "publishedAt": "2026-10-26T10:48:18Z",
+  "sha256": "E31128A44DAA0DED8731CA5083198120D6897A449E77C2F198810DEC7FE14A30",
+  "fileSizeBytes": 54327984
+}
