@@ -1,6 +1,6 @@
 # Application screenshots
 
-These images come from Network Health Reporter 2.4.11 on Windows. The opening Dashboard has no assessment loaded. The main walkthrough uses synthetic CLI captures from three switches and a wireless controller with three access points. The branding example uses a separate two-switch capture, a fictional organization and a logo supplied through Reports.
+The app images come from Network Health Reporter 2.5.0. The PDF excerpt comes from 2.4.10. The opening Dashboard has no assessment loaded. The walkthrough and the Reports example use synthetic CLI captures from three switches and a wireless controller with three access points. The PDF excerpt uses a separate two-switch capture. The organization and logo in both are fictional.
 
 | Screen | What to look for |
 | --- | --- |
@@ -13,4 +13,4 @@ These images come from Network Health Reporter 2.4.11 on Windows. The opening Da
 | [Inspect finding](alerts.png) | A recent reload finding shows the matching line from `show version`. |
 | [Planning](planning.png) | Simulating the loss of ACCESS-EAST identifies the APs that rely on it. |
 | [Reports and branding](reports.png) | The company, site, engineer and logo are set. The diagram option is cleared and the evidence appendix is selected. |
-| [Exported assessment PDF](assessment-pdf.png) | The opening of the PDF from those settings shows the logo, company, site, score and partial-assessment label. |
+| [Exported assessment PDF](assessment-pdf.png) | The opening of an exported PDF shows the logo, company, site, score and partial-assessment label. |

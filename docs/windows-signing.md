@@ -1,6 +1,8 @@
 # Windows signing
 
-Windows releases sign the application before packaging and sign the final installer before calculating release hashes. `scripts/sign-windows-artifact.ps1` checks certificate validity, code-signing usage, private-key availability, signer identity, Authenticode status and the timestamp. Public builds stop on missing credentials, untrusted signatures or missing timestamps. They never generate a replacement signing identity automatically.
+Unless they are built with `-UnsignedWindows`, Windows releases sign the application before packaging and sign the final installer before calculating release hashes. `scripts/sign-windows-artifact.ps1` checks certificate validity, code-signing usage, private-key availability, signer identity, Authenticode status and the timestamp. Public builds stop on missing credentials, untrusted signatures or missing timestamps. They never generate a replacement signing identity automatically.
+
+`publish-all.ps1 -UnsignedWindows` skips signing, so the Windows packages can also be built on Linux. The script says that the files are not signed, and it exports no certificate. The release notes of such a version must say so too.
 
 v2.2.1 is an explicitly authorized exception published locally with the persistent development identity. Use `publish-all.ps1 -AllowDevelopmentCertificate` and `scripts/publish-local-release-assets.ps1 -AllowDevelopmentCertificate -ConfirmPublish` only when that signing limitation is accepted. The local publisher checks package integrity before publishing and labels the release as development-signed. CI continues to require a trusted identity.
 

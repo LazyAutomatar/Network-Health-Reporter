@@ -4,7 +4,7 @@
 
 Assess Cisco campus infrastructure from saved CLI captures or read-only SSH sessions. Audit operational health, verify configuration findings against raw command evidence, trace multi-hop topologies, and export presentation-grade handovers for site engineering teams.
 
-[![Version](https://img.shields.io/badge/version-2.4.12-0078D4.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.5.0-0078D4.svg)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555555.svg)](#download)
 [![Runtime](https://img.shields.io/badge/.NET-8.0-512BD4.svg)](https://dotnet.microsoft.com/)
 [![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](LICENSE.md)
@@ -23,11 +23,11 @@ Assess Cisco campus infrastructure from saved CLI captures or read-only SSH sess
 <a id="changelog"></a>
 
 > [!NOTE]
-> **What's New in v2.4.12**
-> - **Full Screen Presentation Parity:** Redesigned full screen topology architecture to match Visio Creator. Eliminates visual tree reparenting and control detachment issues, seamlessly hiding titlebar and navigation panes without disconnecting controls.
-> - **Dynamic Full Screen Controls:** Added bidirectional icon toggling (`FullScreen` vs. `BackToWindow`) on the toolbar and a floating overlay "Exit Fullscreen" button for mouse users alongside `F11` and `Escape` keyboard shortcuts.
-> - **Empty-State Card Harmonization:** Synchronized 520px standby cards across all navigation tabs (Dashboard, Topology, Switching, Wireless, Alerts, Reports) with standard circular icon badges, consistent typography, and unified CTA buttons.
-> - **Clean Process Termination:** Verified complete thread and background resource deallocation on application shutdown with zero lingering processes.
+> **What's New in v2.5.0**
+> - **Menu button in the title bar:** One button there opens and closes the navigation, and the empty strip above the menu entries is gone.
+> - **Linux install without root:** Extract the archive and run `./install.sh`. The same command updates the app, and an uninstaller is included. Saved data stays.
+> - **Tidier tables and cards:** Table headings no longer break in the middle of a word, and labels on the Dashboard and Wireless pages sit at the right edge again.
+> - **Less repeated work:** The Excel inventory, interface error lookups and planning figures are prepared more efficiently on large sites.
 > - [View complete changes in the Changelog](CHANGELOG.md)
 
 ---
@@ -42,14 +42,27 @@ Choose the package for your operating system. All downloads are self-contained a
 | **Windows** | x64 (Portable) | `NetworkHealthReporter-win-x64.zip` | Extract the entire ZIP to a folder and execute `NetworkHealthReporter.exe`. |
 | **macOS** | Apple Silicon | `NetworkHealthReporter-osx-arm64.zip` | Extract archive, drag `NetworkHealthReporter.app` to `/Applications`. |
 | **macOS** | Intel x64 | `NetworkHealthReporter-osx-x64.zip` | Extract archive, drag `NetworkHealthReporter.app` to `/Applications`. |
-| **Linux** | x64 | `NetworkHealthReporter-linux-x64.tar.gz` | Extract, `chmod +x NetworkHealthReporter`, and run `./NetworkHealthReporter`. |
-| **Linux** | ARM64 | `NetworkHealthReporter-linux-arm64.tar.gz` | Extract, `chmod +x NetworkHealthReporter`, and run `./NetworkHealthReporter`. |
+| **Linux** | x64 | `NetworkHealthReporter-linux-x64.tar.gz` | Extract and run `./install.sh`, no `sudo` needed. See [Install on Linux](#install-on-linux). |
+| **Linux** | ARM64 | `NetworkHealthReporter-linux-arm64.tar.gz` | Extract and run `./install.sh`, no `sudo` needed. See [Install on Linux](#install-on-linux). |
 
 [View all available release packages and checksums](https://github.com/LazyAutomatar/Network-Health-Reporter/releases)
 
+### Install on Linux
+
+1. Download `NetworkHealthReporter-linux-x64.tar.gz` from the releases page. On an ARM computer take `NetworkHealthReporter-linux-arm64.tar.gz`; its folder is called `linux-arm64`.
+2. Extract the archive and run the installer (no `sudo` required):
+   ```bash
+   tar -xzf NetworkHealthReporter-linux-x64.tar.gz
+   cd linux-x64
+   ./install.sh
+   ```
+3. Start the app by running `networkhealthreporter` (or `~/.local/bin/networkhealthreporter` if `~/.local/bin` is not in your `PATH`), or launch **Network Health Reporter** from your applications menu.
+4. To update, extract the newer archive and run `./install.sh` again; your saved data and settings remain untouched. If you installed 2.4.12 or older with `sudo`, update that copy with `sudo ./install.sh --system`.
+5. To uninstall without removing your saved data, run `~/.local/share/network-health-reporter/uninstall.sh` (or `./uninstall.sh` from the extracted folder).
+
 > [!TIP]
 > - **Appearance & Scaling:** Switch between Dark, Light, or System Default themes under **Assessments → Appearance**. Use <kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>-</kbd> or the header zoom pill for high-DPI scaling.
-> - **Windows SmartScreen:** Windows packages are signed with a development certificate; click *More info → Run anyway* if prompted.
+> - **Windows warning:** The Windows packages of 2.5.0 are not digitally signed, so Windows may show an unknown publisher warning. Compare the SHA-256 hash of `NetworkHealthReporter_Setup.exe` with the `sha256` value in `update_manifest.json` on the release page. If they do not match, stop and do not run the installer.
 > - **About & System:** View installed version, platform details, and verify updates against the release feed.
 
 ---

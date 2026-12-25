@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.5.0] - 2026-12-25
+
+### Changed
+
+- **New application icon**: The app, its installer and its menu entry have a new icon.
+- **Menu button**: The button that opens and closes the navigation now sits in the title bar. The empty strip above the navigation is gone.
+- **Linux install**: `./install.sh` installs for the current user without root. Running it again updates the app, and `uninstall.sh` removes it. Saved data and settings are left alone. Use `sudo ./install.sh --system` to install for all users or to update a copy installed with an earlier version.
+- **Large sites**: The Excel inventory, interface error lookups and planning figures reuse their text patterns instead of preparing them again for every switch and port.
+
+### Fixed
+
+- **Line passwords**: An unencrypted password under `line vty` or `line con` is now hidden in the evidence and in reports.
+- **Table headings**: Short headings such as Status, Severity and Flapping no longer break in the middle of a word.
+- **Dashboard and Wireless**: The average signal values, the high availability badge and the Priority Findings button sit at the right edge instead of touching their titles.
+- **Wireless in a small window**: The cards move below each other when there is no room beside each other, so the controller details no longer overlap.
+
+---
+
 ## [2.4.12] - 2026-11-24
 
 ### Fixed
